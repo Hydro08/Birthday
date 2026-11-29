@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Happy Birthday, Love 💖</title>
+    <title>Happy Birthday, Love</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@400;500&display=swap"
       rel="stylesheet"
@@ -15,28 +15,51 @@
   </head>
   <body>
     <div class="envelope" id="envelope">
-      <button id="open" type="button">Click mo, Love! 💌</button>
+      <button id="open" type="button">Click mo, Love!</button>
     </div>
     <main class="stage">
       <div class="scroll" id="scroll">
         <div class="roll top"></div>
         <article class="paper" id="paper">
-          <figure class="photo tr" style="margin: 0">
+          <figure
+            class="photo tr"
+            style="margin: 0"
+            role="button"
+            tabindex="0"
+            aria-label="Buksan ang album"
+          >
             <img
               src="Images/a1.png"
               data-photos="Images/a1.png, Images/a2.png, Images/a3.png, Images/a4.png, Images/a5.jpeg"
               alt="Photo naming dalawa"
             />
+            <figcaption class="cap">Album 📷</figcaption>
           </figure>
-          <figure class="photo bl" style="margin: 0">
+          <figure
+            class="photo bl"
+            style="margin: 0"
+            role="button"
+            tabindex="0"
+            aria-label="Buksan ang album"
+          >
             <img
               src="Images/b1.jpeg"
               data-photos="Images/b1.jpeg, Images/b2.jpeg, Images/b3.jpeg, Images/b4.jpeg, Images/b5.jpeg"
               alt="Isa pang photo naming dalawa"
             />
+            <figcaption class="cap">Album 📷</figcaption>
+          </figure>
+          <figure
+            class="strip"
+            style="margin: 0"
+            role="button"
+            tabindex="0"
+            aria-label="Buksan ang album"
+          >
+            <img src="Images/strip.jpg" alt="Photobooth strip naming dalawa" />
           </figure>
           <div class="letter">
-            <p>[Andrea Mae R. Mendres]</p>
+            <p>[Andrea Mae]</p>
             <h1>Happy birthday, Love</h1>
             <p>
               More birthdays to come!, sana ako pa rin hanggang dulo :P. Good
@@ -57,15 +80,55 @@
         </article>
         <div class="roll bottom" id="rollB"></div>
       </div>
-      <p class="credit">
-        ♪ Gymnopédie No. 1 — Erik Satie<br />
-        ctto: DistantMirrors
-      </p>
+      <p class="credit">♪ Para sa'yo, My Love<3</p>
     </main>
+    <div class="album" id="album" hidden>
+      <div class="album-bar">
+        <h2>Album na malupit :D</h2>
+        <button
+          id="albumClose"
+          class="icon"
+          type="button"
+          aria-label="Isara ang album"
+        >
+          ✕
+        </button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="lightbox" id="lightbox" hidden>
+      <button
+        id="lbClose"
+        class="icon lb-close"
+        type="button"
+        aria-label="Isara"
+      >
+        ✕
+      </button>
+      <button
+        id="lbPrev"
+        class="icon lb-nav prev"
+        type="button"
+        aria-label="Previous"
+      >
+        ‹
+      </button>
+      <img id="lbImg" alt="" />
+      <button
+        id="lbNext"
+        class="icon lb-nav next"
+        type="button"
+        aria-label="Next"
+      >
+        ›
+      </button>
+      <div class="lb-count" id="lbCount"></div>
+    </div>
     <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
     <button id="mute" class="mute" type="button" aria-label="Mute music" hidden>
       🔊
     </button>
+    <script src="photos.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
